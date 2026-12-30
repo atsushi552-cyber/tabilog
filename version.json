@@ -1,7 +1,7 @@
 {
- "versionCode": 12,
- "versionName": "0.12.0",
- "apk": "TabiLog_0.12.0.apk",
- "sha256": "8c1d2a67241a2255d932bcf1ada35f662a1291ad80ed1c52ef2ccbb28d16c57e",
- "notes": "神社・寺・城・道の駅など全国 5 万か所の一覧。行った印、歴訪の履歴、祭神・由来、標高と気温、検索"
+ "versionCode": 13,
+ "versionName": "0.13.0",
+ "apk": "TabiLog_0.13.0.apk",
+ "sha256": "7c0ad7764cb3f2f7a6191f9de37958a81cf80c58e685272239b84f84c66dfbe5",
+ "notes": "神社・寺・道の駅など全国 5 万か所の一覧（印・歴訪の履歴・由来・標高と気温）と、車中泊の場所探し"
 }
