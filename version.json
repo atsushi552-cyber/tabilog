@@ -1,7 +1,7 @@
 {
- "versionCode": 11,
- "versionName": "0.11.0",
- "apk": "TabiLog_0.11.0.apk",
- "sha256": "17971f0334512492c8c77fc3cea468183c04e0046173ad36e85e8a2d3a36c799",
- "notes": "・目的地と、有料道路の料金の出発地を、地図から選べるように\n・住所の検索を強化（番地まで）"
+ "versionCode": 12,
+ "versionName": "0.12.0",
+ "apk": "TabiLog_0.12.0.apk",
+ "sha256": "8c1d2a67241a2255d932bcf1ada35f662a1291ad80ed1c52ef2ccbb28d16c57e",
+ "notes": "神社・寺・城・道の駅など全国 5 万か所の一覧。行った印、歴訪の履歴、祭神・由来、標高と気温、検索"
 }
