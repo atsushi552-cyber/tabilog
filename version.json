@@ -1,7 +1,7 @@
 {
- "versionCode": 6,
- "versionName": "0.6.0",
- "apk": "TabiLog_0.6.0.apk",
- "sha256": "6700b43c9d336ef5aa1529fd1065968cef14bb482ae740bcfd9208c007e464cc",
- "notes": "・Google マップの［共有］から目的地を受け取れる\n・アプリで選んだ場所のルートを Google マップで開くと、そこを目的地として覚える\n・目的地へのルートをいつでも開けるボタンを追加"
+ "versionCode": 7,
+ "versionName": "0.7.0",
+ "apk": "TabiLog_0.7.0.apk",
+ "sha256": "70d4e38bc792b707f9abd87a8d6da7151f94b22a2f97dfd08709482007b3789c",
+ "notes": "・営業時間の分からない店を、まとめて Claude に聞ける（質問をコピー）\n・Claude の返事を貼ると、営業時間を登録\n・営業時間を自分で登録することもできる\n・登録した営業時間も控えに入る"
 }
