@@ -1,7 +1,7 @@
 {
- "versionCode": 20,
- "versionName": "0.19.0",
- "apk": "TabiLog_0.19.0.apk",
- "sha256": "110c63d37775aa397998d844f1adb45da0bbdc32c66a493ff08373d6b1b60c5b",
- "notes": "お店の一覧に、営業中かどうか・住所・経路案内と電話のボタンが出るようになりました。名前の登録が無い店にも、分かれば店名が出ます"
+ "versionCode": 21,
+ "versionName": "0.20.0",
+ "apk": "TabiLog_0.20.0.apk",
+ "sha256": "d19458bb63d4649f9a85bf499fe45bfb4f17120302a7756e2e22e3d4fe55fca5",
+ "notes": "お店・施設を、目的地があっても現在地のまわり（1〜50km を指定）で探せるようにしました。Claude に聞くと Claude が開き、返事をコピーして戻ると自動で登録されます。"
 }
