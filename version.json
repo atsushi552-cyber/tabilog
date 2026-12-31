@@ -1,7 +1,7 @@
 {
- "versionCode": 25,
- "versionName": "0.21.1",
- "apk": "TabiLog_0.21.1.apk",
- "sha256": "cb5f6e0d1f813d409abc20e5e57c7bf31bf1f2a26dc10342ca5958f2555063e4",
- "notes": "お店・施設を探す：結果が出たら探す条件をたたんで、一覧を広く見せるようにしました"
+ "versionCode": 26,
+ "versionName": "0.22.0",
+ "apk": "TabiLog_0.22.0.apk",
+ "sha256": "a67e437bff1f462073b660fc1109a3367e5e179d1862af5beb3d3c14dadf56fe",
+ "notes": "神社・寺・城などのページで Google の拝観時間と★を調べられるようにしました。お店の検索に、Google にだけ載っている店も出ます"
 }
