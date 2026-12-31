@@ -1,7 +1,7 @@
 {
- "versionCode": 23,
- "versionName": "0.20.2",
- "apk": "TabiLog_0.20.2.apk",
- "sha256": "094b5b4ed2ae5c0a4f7d311840989f32defb01650011625b0fc27b373cf94c3e",
- "notes": "年末年始など、日付を指定した営業時間と休みを正しく読んで「営業中」「今日は休み」を出すようにしました。"
+ "versionCode": 24,
+ "versionName": "0.21.0",
+ "apk": "TabiLog_0.21.0.apk",
+ "sha256": "e67d74a244b732c8f6d3c5987c4037ecbb5bccbb2a045ada8c3f28f15bcf2d90",
+ "notes": "お店・施設を探すで、Google の営業時間・閉店・★評価を出せるようにしました（自分の Google のキーを登録したときだけ。1 日 30 回まで）"
 }
