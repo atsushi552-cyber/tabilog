@@ -1,7 +1,7 @@
 {
- "versionCode": 22,
- "versionName": "0.20.1",
- "apk": "TabiLog_0.20.1.apk",
- "sha256": "076d3ac641e75f1e1c2e5b05f6f95ce114518b7b62fd0a3a39326349c944237f",
- "notes": "店名の apollostation を「アポロステーション」とカタカナで表示します。"
+ "versionCode": 23,
+ "versionName": "0.20.2",
+ "apk": "TabiLog_0.20.2.apk",
+ "sha256": "094b5b4ed2ae5c0a4f7d311840989f32defb01650011625b0fc27b373cf94c3e",
+ "notes": "年末年始など、日付を指定した営業時間と休みを正しく読んで「営業中」「今日は休み」を出すようにしました。"
 }
