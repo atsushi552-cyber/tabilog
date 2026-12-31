@@ -1,7 +1,7 @@
 {
- "versionCode": 26,
- "versionName": "0.22.0",
- "apk": "TabiLog_0.22.0.apk",
- "sha256": "a67e437bff1f462073b660fc1109a3367e5e179d1862af5beb3d3c14dadf56fe",
- "notes": "神社・寺・城などのページで Google の拝観時間と★を調べられるようにしました。お店の検索に、Google にだけ載っている店も出ます"
+ "versionCode": 27,
+ "versionName": "0.22.1",
+ "apk": "TabiLog_0.22.1.apk",
+ "sha256": "1246c4473ce3024aeb1fc9246506ce99978f5452fe7ca70dea9e8b1521163077",
+ "notes": "Google に聞く回数の上限を、1 か月 900 回・1 日 100 回に変えました（使わなかった日の分を、同じ月のほかの日に回せます）"
 }
