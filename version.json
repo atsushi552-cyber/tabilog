@@ -1,7 +1,7 @@
 {
- "versionCode": 21,
- "versionName": "0.20.0",
- "apk": "TabiLog_0.20.0.apk",
- "sha256": "d19458bb63d4649f9a85bf499fe45bfb4f17120302a7756e2e22e3d4fe55fca5",
- "notes": "お店・施設を、目的地があっても現在地のまわり（1〜50km を指定）で探せるようにしました。Claude に聞くと Claude が開き、返事をコピーして戻ると自動で登録されます。"
+ "versionCode": 22,
+ "versionName": "0.20.1",
+ "apk": "TabiLog_0.20.1.apk",
+ "sha256": "076d3ac641e75f1e1c2e5b05f6f95ce114518b7b62fd0a3a39326349c944237f",
+ "notes": "店名の apollostation を「アポロステーション」とカタカナで表示します。"
 }
