@@ -1,7 +1,7 @@
 {
- "versionCode": 51,
- "versionName": "0.39.0",
- "apk": "TabiLog_0.39.0.apk",
- "sha256": "65966d1ba16667c8d3126a0a9425a8747452699786eafd2830f677fbd745a51c",
- "notes": "通った道の記録から、10 分以上停まった所を一覧に出す。押すと寄った場所として記録できる。"
+ "versionCode": 52,
+ "versionName": "0.39.1",
+ "apk": "TabiLog_0.39.1.apk",
+ "sha256": "8f7536a9a60254903a64def5af106fbe5770fbf066f5a4a6659a8c99bed65a84",
+ "notes": "停まった所のうち、渋滞らしい所を出さないようにした。一覧の［停まった］で切り替えられる。"
 }
