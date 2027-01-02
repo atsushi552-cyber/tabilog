@@ -1,7 +1,7 @@
 {
- "versionCode": 59,
- "versionName": "0.46.0",
- "apk": "TabiLog_0.46.0.apk",
- "sha256": "e4cd0697ff7ca61bd5d59253d6c3dc4378803c93e7eb7ee472acbcf17a17696f",
- "notes": "目的地の画面で、近くの店も名前で探せる。場所の名前を付けると、その周りで探す。"
+ "versionCode": 60,
+ "versionName": "0.47.0",
+ "apk": "TabiLog_0.47.0.apk",
+ "sha256": "e03196fcc0d273dee14c8c411cc51dcb4f40ab13158bf07869016c5bfa536b34",
+ "notes": "記録中の地図と矢印が、止まらずになめらかに動く。ルートを出しているときは、カーブも道なりに動く。"
 }

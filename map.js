@@ -39,15 +39,26 @@ const line = (path, color, w, z) => new google.maps.Polyline({ map, path, stroke
 
 const mark = (position, color, scale) => new google.maps.Marker({ map, position, clickable: false, icon: { path: google.maps.SymbolPath.CIRCLE, scale, fillColor: color, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 } });
 
-/** 今いる所。run＝記録中（線ものばす） */
-function here(lat, lng, head, run) {
+/** 今いる所。run＝記録中（線ものばす）。tlat・tlng＝ms のあとに着く所。あれば、そこまで動かし続ける */
+let moving = 0;
+function here(lat, lng, head, run, tlat, tlng, ms) {
   if (!map) return;
   const p = { lat, lng }, a = head >= 0;
   if (!dot) dot = new google.maps.Marker({ map, clickable: false, zIndex: 99 });
-  dot.setPosition(p);
+  cancelAnimationFrame(moving);
+  const from = dot.getPosition(), jump = !ms || !from || Math.abs(from.lat() - tlat) + Math.abs(from.lng() - tlng) > 0.005;
+  if (jump) dot.setPosition(p);
   dot.setIcon({ path: a ? google.maps.SymbolPath.FORWARD_CLOSED_ARROW : google.maps.SymbolPath.CIRCLE, scale: a ? 6 : 8, rotation: a ? head : 0, fillColor: '#1a73e8', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 });
   if (run) trail.getPath().push(new google.maps.LatLng(p));
-  if (follow) map.panTo(p);
+  if (jump) { if (follow) map.panTo(p); return; }
+  const a0 = from.lat(), b0 = from.lng(), t0 = performance.now();
+  let drawn = 0;
+  const run1 = t => {
+    const k = Math.max(0, Math.min(1, (t - t0) / ms));
+    if (t - drawn > 28 || k === 1) { drawn = t; const q = { lat: a0 + (tlat - a0) * k, lng: b0 + (tlng - b0) * k }; dot.setPosition(q); if (follow) map.setCenter(q); }
+    if (k < 1) moving = requestAnimationFrame(run1);
+  };
+  moving = requestAnimationFrame(run1);
 }
 
 function go() { if (!map) return; follow = true; if (dot) { map.panTo(dot.getPosition()); if (map.getZoom() < 14) map.setZoom(14); } }
