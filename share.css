@@ -18,11 +18,12 @@ input{display:block;width:100%;font:inherit;font-size:18px;padding:10px;border:1
 dialog{width:min(92vw,420px);border:0;border-radius:14px;padding:18px}
 dialog::backdrop{background:#0007}
 dialog h2{font-size:18px;margin:0 0 8px}
-#who label{display:flex;gap:12px;align-items:center;min-height:48px;margin:0;font-size:18px}
-#who input{width:24px;height:24px;margin:0}
-#go{background:#1f7a5c;color:#fff;margin:10px 0}
-#go:disabled{background:#c9d1ce;border-color:#c9d1ce;color:#55605c}
-#no{width:100%}
+#who label,#olds label{display:flex;gap:12px;align-items:center;min-height:48px;margin:0;font-size:18px}
+#who input,#olds input{width:24px;height:24px;margin:0}
+#go,#wipe{background:#1f7a5c;color:#fff;margin:10px 0}
+#go:disabled,#wipe:disabled{background:#c9d1ce;border-color:#c9d1ce;color:#55605c}
+#no,#keep,#tidy{width:100%}
+#tidy{margin-top:10px;border:0;text-decoration:underline}
 #names{max-height:160px;overflow:auto;flex:none}
 #names button{display:block;width:100%;min-height:40px;border:0;text-align:left;padding:4px 0;color:#c2185b}
 #names p{margin:0;padding:4px 0;color:#55605c}

@@ -1,7 +1,7 @@
 {
- "versionCode": 48,
- "versionName": "0.37.0",
- "apk": "TabiLog_0.37.0.apk",
- "sha256": "889329015377b4d540748f9efd9383b63841366cd0a647ff4cad933a2d71fb2c",
- "notes": "位置の共有の地図を全画面にできる。誰とお互いに見えているかを、人ごとに出す。"
+ "versionCode": 49,
+ "versionName": "0.37.1",
+ "apk": "TabiLog_0.37.1.apk",
+ "sha256": "c7d26dede0845cd345653633cd844f35cd78d6106045f5d86c1274c18f77ea0f",
+ "notes": "位置の共有で、入れ直す前の登録が残って同じ名前が並ぶのを直した。古い登録を一覧から消せる。"
 }

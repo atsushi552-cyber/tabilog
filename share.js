@@ -63,14 +63,41 @@ const why = e => e.name === 'TypeError' || e.name === 'TimeoutError' ? '電波�
 const dist = (a, b) => Math.hypot((a.a - b.a) * 111320, (a.o - b.o) * 111320 * Math.cos(a.a * Math.PI / 180));
 
 // ---- オン・オフ ----
+const older = m => members.some(x => x !== m && x.n === m.n && x.seen > m.seen);   // 同じ名前で、もっと新しい登録がある
+function checks(box, button, l, first) {
+  const c = l.map(m => { const e = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.checked = first(m); e.append(i, m.n + (m.seen ? '（' + ago(Math.max(0, Date.now() - m.seen)) + '）' : '') + (older(m) ? '　前の登録かも' : '')); return [e, i, m]; });
+  const able = () => { $(button).disabled = !c.some(x => x[1].checked); };
+  c.forEach(x => { x[1].onchange = able; });
+  $(box).replaceChildren(...c.map(x => x[0])); able();
+  return c;
+}
+// 入れ直す前の登録などを、一覧から消す
+function clean1(l) {
+  const c = checks('olds', 'wipe', l, older);
+  $('wipe').onclick = () => { const q = c.filter(x => x[1].checked).map(x => x[2]); $('old').close(); if (q.length) forget(q); };
+  $('old').showModal();
+}
+// まだ使っている人を消しても、その人のスマホが置き直すので戻る
+function forget(q) {
+  const u = [], was = set.to.length, at = s => base + '/' + s + '.json';
+  for (const g of q) { u.push(at(g.id)); for (const m of members) if (m.id !== g.id) u.push(at(g.id + m.id), at(m.id + g.id)); }
+  const gone = i => q.some(x => x.id === i);
+  set.to = set.to.filter(x => !gone(x.id)); set.clear = [...new Set([...set.clear, ...u])]; members = members.filter(x => !gone(x.id)); people = people.filter(x => !gone(x.m)); save();
+  if (was && !set.to.length && set.on) end(); else { tidy(); paint(); }
+}
+// 入った直後に、同じ名前の登録があれば、入れ直す前の自分かを聞く
+function same() {
+  if (!set.fresh) return;
+  set.fresh = false; save();
+  const q = members.filter(m => m.id !== set.me && m.n === set.name);
+  if (q.length && confirm('「' + set.name + '」という名前が、もう登録されています。入れ直す前のあなたですか？\n\n［OK］前の分を消す　［キャンセル］別の人')) forget(q);
+}
 // 見せる相手を選ぶ。1 人も選ばなければ始まらない
 function choose() {
-  const l = members.filter(m => m.id !== set.me), was = new Map(set.to.map(x => [x.id, x.pub]));
+  const l = members.filter(m => m.id !== set.me).sort((a, b) => b.seen - a.seen), was = new Map(set.to.map(x => [x.id, x.pub]));
   $('alone').textContent = l.length ? '' : '見せる相手がまだいないので、共有は始まりません。相手のスマホで同じ合言葉を入れてもらうと、ここで選べるようになります。';
-  const c = l.map(m => { const e = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.checked = was.get(m.id) === m.pub; e.append(i, m.n); return [e, i, m]; });
-  const able = () => { $('go').disabled = !c.some(x => x[1].checked); };
-  c.forEach(x => { x[1].onchange = able; });
-  $('who').replaceChildren(...c.map(x => x[0])); able();
+  const c = checks('who', 'go', l, m => was.get(m.id) === m.pub);
+  $('tidy').hidden = !l.length; $('tidy').onclick = () => { $('pick').close(); clean1(l); };
   $('go').hidden = !l.length; $('go').textContent = set.on ? 'この人に見せる' : 'この人に見せて始める'; $('no').textContent = l.length ? 'やめる' : '閉じる';
   $('go').onclick = () => {
     const q = c.filter(x => x[1].checked).map(x => ({id: x[2].id, n: x[2].n, pub: x[2].pub}));
@@ -105,7 +132,7 @@ function tidy() {
       if (!(set.on && set.to.some(x => u === base + '/' + set.me + x.id + '.json'))) await call('DELETE', u);
       set.clear = set.clear.filter(x => x !== u); save();
     } catch (e) { /* 次にやり直す */ }
-    if (set.say) try { await call('PUT', base + '/' + set.me + '.json', JSON.stringify(await wrap(await key, set.me, {n: set.name, k: set.pub}))); set.say = false; save(); } catch (e) { /* 次にやり直す */ }
+    if (set.say) try { await call('PUT', base + '/' + set.me + '.json', JSON.stringify(await wrap(await key, set.me, {n: set.name, k: set.pub, t: Date.now()}))); set.say = false; save(); } catch (e) { /* 次にやり直す */ }
     paint();
   });
 }
@@ -128,13 +155,13 @@ async function poll() {
   try {
     const all = await call('GET', base + '.json') || {}, l = [], q = [];
     for (const m of Object.keys(all).filter(x => x.length === 8).sort()) try {
-      const c = await unwrap(await key, m, all[m]), n = clean(c.n); q.push({id: m, n, pub: String(c.k)});
+      const c = await unwrap(await key, m, all[m]), n = clean(c.n); q.push({id: m, n, pub: String(c.k), seen: +c.t || 0});
       if (m === set.me || !all[m + set.me]) continue;
       const o = await unwrap(await pair(c.k), m + set.me, all[m + set.me]);
-      if (Math.abs(o.a) <= 90 && Math.abs(o.o) <= 180 && Date.now() - o.t < 86400000) l.push({m, n, a: o.a, o: o.o, t: o.t});
+      if (Math.abs(o.a) <= 90 && Math.abs(o.o) <= 180 && Date.now() - o.t < 86400000) { l.push({m, n, a: o.a, o: o.o, t: o.t}); const x = q[q.length - 1]; x.seen = Math.max(x.seen, o.t); }
     } catch (e) { /* 鍵が違う・壊れている */ }
-    if (!q.some(x => x.id === set.me)) { set.say = true; save(); }   // 中継から消えていたら置き直す
-    people = l; members = q; getErr = '';
+    if (!q.some(x => x.id === set.me && Date.now() - x.seen < 600000)) { set.say = true; save(); }   // 中継から消えていた・古くなったら置き直す
+    people = l; members = q; getErr = ''; setTimeout(() => { if (set) same(); }, 0);
   } catch (e) { getErr = why(e); }
   asking = false;
   if (!set) return;
@@ -202,11 +229,11 @@ function paint() {
   if (!set) return;
   const b = $('toggle'), t = Date.now();
   b.textContent = set.on ? '共有オン（押すとオフ）' : '共有オフ（押すとオン）'; b.setAttribute('aria-pressed', set.on);
-  $('whom').hidden = !set.on; $('whom').textContent = '見せている相手：' + set.to.map(x => x.n).join('、') + '（変える）';
+  $('whom').hidden = !set.on; $('whom').textContent = '見せている相手：' + ([...new Set(set.to.filter(x => !members.length || members.some(m => m.id === x.id)).map(x => x.n))].join('、') || 'いません') + '（変える）';
   $('state').textContent = (set.on ? (sendErr || (sent ? '最後に送ったのは ' + ago(t - sent) : '位置を調べています…')) + '。このページを開いている間だけ送ります' : sendErr || (set.clear.length ? '送っていません。前の位置は、つながりしだい消します' : 'あなたの位置は送っていません')) + (getErr ? '／相手の位置を受け取れませんでした：' + getErr : '');
   const give = i => set.on && sent > 0 && !sendErr && set.to.some(x => x.id === i);
   const l = people.map(p => { const d = mine ? dist(mine, p) : 0, e = row('button', '●', p.n, '　' + ago(t - p.t) + (mine ? '　' + (full ? '' : '直線 ') + (d < 1000 ? Math.round(d / 10) * 10 + 'm' : Math.round(d / 1000) + 'km') : ''), tie(give(p.m), true, t - p.t > 900000)); if (t - p.t > 900000) e.className = 'old'; e.onclick = () => go(p.a, p.o, 15); return e; });
-  for (const m of members) if (m.id !== set.me && !people.some(p => p.m === m.id)) l.push(row('p', '○', m.n, '', tie(give(m.id), false, false)));
+  for (const m of members) if (m.id !== set.me && !people.some(p => p.m === m.id)) l.push(row('p', '○', m.n, older(m) ? '　前の登録かも' : '', tie(give(m.id), false, false)));
   if (!l.length) { const e = document.createElement('p'); e.className = 'note'; e.textContent = 'まだ相手がいません（相手が同じ合言葉を入れると、ここに名前が出ます）'; l.push(e); }
   if (full) { const e = document.createElement('p'); e.className = set.on && !sendErr ? 'is' : 'is off'; e.textContent = !set.on ? '共有オフ（自分は見せていません）' : sendErr ? '共有オン：送れていません' : sent ? '共有オン' : '共有オン：位置を調べています'; l.unshift(e); }
   const s = $('names').scrollTop; $('names').replaceChildren(...l); $('names').scrollTop = s;
@@ -217,6 +244,7 @@ function enter() { show('main'); paint(); tidy().then(poll); if (set.on) begin()
 $('toggle').onclick = () => set.on ? end() : choose();
 $('whom').onclick = choose;
 $('no').onclick = () => $('pick').close();
+$('keep').onclick = () => $('old').close();
 $('all').onclick = () => fit();
 $('here').onclick = () => { if (mine) { go(mine.a, mine.o, 15); return; } navigator.geolocation.getCurrentPosition(p => { mine = {a: p.coords.latitude, o: p.coords.longitude}; at = Date.now(); go(mine.a, mine.o, 15); paint(); }, () => { sendErr = '現在地が取れませんでした'; paint(); }, {enableHighAccuracy: true, timeout: 15000}); };
 $('in').onclick = () => zoomAt(1, box.clientWidth / 2, box.clientHeight / 2);
@@ -232,7 +260,7 @@ $('enter').onclick = async () => {
   try {
     const r = await fetch('share.json', {cache: 'no-store'}), h = r.ok ? (await r.json()).host : '';
     if (!HOST.test(h)) bad('中継の準備がまだできていません。');
-    else { set = {...await derive(w), host: h, ...await pairKeys(), me: random(8), name: clean($('name').value), on: false, say: true, to: [], clear: []}; save(); $('word').value = ''; bad(''); room(); enter(); }
+    else { set = {...await derive(w), host: h, ...await pairKeys(), me: random(8), name: clean($('name').value), on: false, say: true, fresh: true, to: [], clear: []}; save(); $('word').value = ''; bad(''); room(); enter(); }
   } catch (e) { bad('準備できませんでした。電波の届く所でやり直してください。'); }
   entering = false;
 };
