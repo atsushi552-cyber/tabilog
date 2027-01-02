@@ -1,7 +1,7 @@
 {
- "versionCode": 34,
- "versionName": "0.27.0",
- "apk": "TabiLog_0.27.0.apk",
- "sha256": "0218ff70c6c859f2f505f5d04ef0f05cdd6a4c9370b30f2d185e6953b276df04",
- "notes": "Claude に聞いたかどうかと、いつの情報かを表示。「不明」の答えも残し、前に分かった内容は消さない。"
+ "versionCode": 35,
+ "versionName": "0.28.0",
+ "apk": "TabiLog_0.28.0.apk",
+ "sha256": "f37d1222fc5f601d67e0e96705edcf5a8402fa2924ef8f6cb9807e96e71a3047",
+ "notes": "トップに目的地と「通った道」を出した。声の案内なしで、通った道だけを記録できる。"
 }
