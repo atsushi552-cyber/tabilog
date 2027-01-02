@@ -1,7 +1,7 @@
 {
- "versionCode": 53,
- "versionName": "0.40.0",
- "apk": "TabiLog_0.40.0.apk",
- "sha256": "4b58bad6811c9bea7d52f1e150dd176f534d8c8af5f6396be4aba89089882815",
- "notes": "通った道の画面から、アプリの中で Google の地図を開けるようにした。渋滞の色と、通った道・ルートを一緒に見られる。"
+ "versionCode": 54,
+ "versionName": "0.41.0",
+ "apk": "TabiLog_0.41.0.apk",
+ "sha256": "0bd336c56a553201495ef48e81e96d59827092d3675f4cae911919b30240b4a9",
+ "notes": "Google の地図の画面に、今の渋滞を見込んだ到着時間と、渋滞している所までの距離を出すようにした。"
 }

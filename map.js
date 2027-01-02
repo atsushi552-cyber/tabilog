@@ -1,6 +1,6 @@
 'use strict';
 // アプリ「旅の記録」の中で Google の地図を出すページ。キーと通った道はアプリから渡され、このページには置かない。道は Google にも送らない
-let map, traffic, dot, trail, follow = false, cfg;
+let map, plan, traffic, dot, trail, follow = false, cfg;
 const say = s => { document.getElementById('say').textContent = s; };
 const ll = a => { const r = []; for (let i = 0; i + 1 < a.length; i += 2) r.push({ lat: a[i], lng: a[i + 1] }); return r; };
 
@@ -28,7 +28,7 @@ function ready() {
   jam(cfg.jam);
   for (const l of cfg.lines) line(ll(l), '#7b1fa2', 4, 3);
   trail = line([], '#7b1fa2', 4, 3);
-  if (cfg.plan.length) line(ll(cfg.plan), '#10385f', 3, 2);
+  if (cfg.plan.length) plan = line(ll(cfg.plan), '#10385f', 3, 2);
   for (const d of cfg.dots) mark({ lat: d[0], lng: d[1] }, d[2] === 1 ? '#5e35b1' : '#1f7a5c', 5);
   if (cfg.goal) new g.Marker({ map, position: { lat: cfg.goal[0], lng: cfg.goal[1] }, title: cfg.name });
   map.addListener('dragstart', () => { follow = false; });
@@ -50,6 +50,13 @@ function here(lat, lng, head, run) {
 }
 
 function go() { if (!map) return; follow = true; if (dot) { map.panTo(dot.getPosition()); if (map.getZoom() < 14) map.setZoom(14); } }
+/** ルートを、Google に聞いたものに替える */
+function route(a) {
+  if (!a.length) return;
+  cfg.plan = a;
+  if (!map) return;
+  if (plan) plan.setPath(ll(a)); else plan = line(ll(a), '#10385f', 3, 2);
+}
 function kind(t) { if (map) map.setMapTypeId(t); else if (cfg) cfg.type = t; }
 function jam(on) { if (traffic) traffic.setMap(on ? map : null); else if (cfg) cfg.jam = on; }
 function whole() {
