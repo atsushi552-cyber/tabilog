@@ -1,7 +1,7 @@
 {
- "versionCode": 38,
- "versionName": "0.29.1",
- "apk": "TabiLog_0.29.1.apk",
- "sha256": "b0ca286f3d30afd8a496815883dcbc3e1ab445009a41d5bdae8993b620211d76",
- "notes": "通った道を赤い線に。地図を見やすい色にし、標準の地図・航空写真も選べる。"
+ "versionCode": 39,
+ "versionName": "0.29.2",
+ "apk": "TabiLog_0.29.2.apk",
+ "sha256": "62600ce37909995e216d3b056f0b5a6464e792be5b7fee6cdbc4145ad2a45d12",
+ "notes": "通った道を赤い線に。地図の色を選べる。GPS の間隔を 1〜30 秒で選べる。"
 }
