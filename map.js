@@ -1,0 +1,62 @@
+'use strict';
+// アプリ「旅の記録」の中で Google の地図を出すページ。キーと通った道はアプリから渡され、このページには置かない。道は Google にも送らない
+let map, traffic, dot, trail, follow = false, cfg;
+const say = s => { document.getElementById('say').textContent = s; };
+const ll = a => { const r = []; for (let i = 0; i + 1 < a.length; i += 2) r.push({ lat: a[i], lng: a[i + 1] }); return r; };
+
+function start(c) {
+  if (cfg) return;
+  cfg = c;
+  say('地図を読み込んでいます…');
+  const s = document.createElement('script');
+  s.src = 'https://maps.googleapis.com/maps/api/js?' + new URLSearchParams({ key: c.key, v: 'quarterly', language: 'ja', region: 'JP', loading: 'async', callback: 'ready' });
+  delete c.key;
+  s.onerror = () => say('地図を読み込めませんでした。電波の良い所で開き直してください');
+  document.head.append(s);
+}
+
+function gm_authFailure() { say('キーが使えませんでした'); }
+
+function ready() {
+  const g = google.maps;
+  say('');
+  map = new g.Map(document.getElementById('map'), {
+    center: { lat: cfg.lat, lng: cfg.lon }, zoom: cfg.zoom, gestureHandling: 'greedy', mapTypeId: cfg.type,
+    zoomControl: true, mapTypeControl: false, streetViewControl: false, fullscreenControl: false, rotateControl: false, cameraControl: false
+  });
+  traffic = new g.TrafficLayer();
+  jam(cfg.jam);
+  for (const l of cfg.lines) line(ll(l), '#7b1fa2', 4, 3);
+  trail = line([], '#7b1fa2', 4, 3);
+  if (cfg.plan.length) line(ll(cfg.plan), '#10385f', 3, 2);
+  for (const d of cfg.dots) mark({ lat: d[0], lng: d[1] }, d[2] === 1 ? '#5e35b1' : '#1f7a5c', 5);
+  if (cfg.goal) new g.Marker({ map, position: { lat: cfg.goal[0], lng: cfg.goal[1] }, title: cfg.name });
+  map.addListener('dragstart', () => { follow = false; });
+}
+
+const line = (path, color, w, z) => new google.maps.Polyline({ map, path, strokeColor: color, strokeWeight: w, strokeOpacity: 0.85, zIndex: z, clickable: false });
+
+const mark = (position, color, scale) => new google.maps.Marker({ map, position, clickable: false, icon: { path: google.maps.SymbolPath.CIRCLE, scale, fillColor: color, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 } });
+
+/** 今いる所。run＝記録中（線ものばす） */
+function here(lat, lng, head, run) {
+  if (!map) return;
+  const p = { lat, lng }, a = head >= 0;
+  if (!dot) dot = new google.maps.Marker({ map, clickable: false, zIndex: 99 });
+  dot.setPosition(p);
+  dot.setIcon({ path: a ? google.maps.SymbolPath.FORWARD_CLOSED_ARROW : google.maps.SymbolPath.CIRCLE, scale: a ? 6 : 8, rotation: a ? head : 0, fillColor: '#1a73e8', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 });
+  if (run) trail.getPath().push(new google.maps.LatLng(p));
+  if (follow) map.panTo(p);
+}
+
+function go() { if (!map) return; follow = true; if (dot) { map.panTo(dot.getPosition()); if (map.getZoom() < 14) map.setZoom(14); } }
+function kind(t) { if (map) map.setMapTypeId(t); else if (cfg) cfg.type = t; }
+function jam(on) { if (traffic) traffic.setMap(on ? map : null); else if (cfg) cfg.jam = on; }
+function whole() {
+  if (!map) return;
+  const b = new google.maps.LatLngBounds();
+  for (const p of ll(cfg.plan)) b.extend(p);
+  if (b.isEmpty()) for (const l of cfg.lines) for (const p of ll(l)) b.extend(p);
+  follow = false;
+  if (!b.isEmpty()) map.fitBounds(b, 30);
+}
