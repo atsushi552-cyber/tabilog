@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://cyberjapandata.gsi.go.jp; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>位置の共有</title>
+<link rel="stylesheet" href="share.css">
+</head>
+<body>
+<header>位置の共有</header>
+<section id="none" hidden><p>招待のリンクか QR コードから開いてください。</p></section>
+<section id="join" hidden>
+<p>お互いの今いる場所を、地図で見られるようにします。</p>
+<p>位置はこのスマホの中で暗号化してから、中継（招待した人の Firebase）に最新の 1 件だけ置きます。<b>共有をオンにすると、招待を持っている人全員に今いる場所が見えます。</b>いつでもオフにできます。</p>
+<div id="droid" hidden>
+<p>Android は、アプリを使うと画面を消していても共有できます。</p>
+<p><a id="apk" class="btn">1. アプリを入れる</a></p>
+<p><a id="app" class="btn">2. アプリで開く</a></p>
+<p>アプリを使わず、このページだけで見ることもできます。</p>
+</div>
+<label>地図に出す名前<input id="name" maxlength="12" autocomplete="off"></label>
+<button id="enter" class="main">入る</button>
+<p class="note">入っただけでは、位置は送りません。</p>
+</section>
+<section id="main" hidden>
+<button id="toggle" class="main" aria-pressed="false"></button>
+<p id="state" role="status"></p>
+<div id="names"></div>
+<div id="map"><div id="tiles"></div><div id="pins"></div></div>
+<p class="note">地理院タイル（国土地理院）</p>
+<div class="tools"><button id="all">全員</button><button id="here">現在地</button><button id="out" aria-label="縮小">−</button><button id="in" aria-label="拡大">＋</button><button id="leave">抜ける</button></div>
+</section>
+<script src="share.js"></script>
+</body>
+</html>
