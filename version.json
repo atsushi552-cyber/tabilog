@@ -1,7 +1,7 @@
 {
- "versionCode": 63,
- "versionName": "0.50.0",
- "apk": "TabiLog_0.50.0.apk",
- "sha256": "75a9172e737f80ccf857f29cc570da978de1fd90507bacf14360358ba0ba0e4b",
- "notes": "記録の画面で場所を名前・住所から探せる。車を止めた場所も記録できる。"
+ "versionCode": 64,
+ "versionName": "0.51.0",
+ "apk": "TabiLog_0.51.0.apk",
+ "sha256": "b3750c8163510d40e466a0125c3c4e67631d3f272e9a40b7783e2359241c0769",
+ "notes": "記録の画面から、その場所の詳細（由来・写真・履歴など）を開ける。"
 }
