@@ -1,7 +1,7 @@
 {
- "versionCode": 46,
- "versionName": "0.36.0",
- "apk": "TabiLog_0.36.0.apk",
- "sha256": "ddc1755b75b934c9c26ce41c279ef5a038bbe3adc071f044eec0e8074d2f7c13",
- "notes": "位置の共有を、合言葉を 1 回入れる形にした。見せる相手を選ぶまで始まらず、選んでいない人には見えない。"
+ "versionCode": 47,
+ "versionName": "0.36.1",
+ "apk": "TabiLog_0.36.1.apk",
+ "sha256": "b48e768faeeaad869d312a8c052c8bcba8fbfa689c86436a5d8a1ef8c4451470",
+ "notes": "最初の画面に［位置の共有］のボタンを出した。目的地を決めなくても使える。"
 }
