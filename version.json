@@ -1,7 +1,7 @@
 {
- "versionCode": 49,
- "versionName": "0.37.1",
- "apk": "TabiLog_0.37.1.apk",
- "sha256": "c7d26dede0845cd345653633cd844f35cd78d6106045f5d86c1274c18f77ea0f",
- "notes": "位置の共有で、入れ直す前の登録が残って同じ名前が並ぶのを直した。古い登録を一覧から消せる。"
+ "versionCode": 50,
+ "versionName": "0.38.0",
+ "apk": "TabiLog_0.38.0.apk",
+ "sha256": "a3904cb5f297722e90469d735b6c9b08c2b4ea0729dc7b461b6fee77c6614d00",
+ "notes": "［一覧］で自分の記録を探せる。寄った場所・寝た場所・行った印を、名前・メモ・市町村・日付で絞れる。"
 }
