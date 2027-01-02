@@ -1,7 +1,7 @@
 {
- "versionCode": 57,
- "versionName": "0.44.0",
- "apk": "TabiLog_0.44.0.apk",
- "sha256": "e24dfe93b6f7a0d3fe4030c17705029338540d87ad68c3eaca07f8a793d5df95",
- "notes": "目的地を決める画面を新しくして、分かりやすくした。入力の途中の候補、住所録、前に決めた目的地から選べる。"
+ "versionCode": 58,
+ "versionName": "0.45.0",
+ "apk": "TabiLog_0.45.0.apk",
+ "sha256": "4da16435310d0ddbd33b088fc5fd016af552ec6110ce6f3d89c288d65951bcda",
+ "notes": "記録を始めたときや目的地を変えたときに、前に通った道を地図から消して、新しい道だけを出す。前の道は履歴に残る。"
 }
