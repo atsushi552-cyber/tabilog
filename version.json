@@ -1,7 +1,7 @@
 {
- "versionCode": 33,
- "versionName": "0.26.2",
- "apk": "TabiLog_0.26.2.apk",
- "sha256": "1991198a31d863a9620edf9d47301f9c8938a2bf55d5d5d6d8cb245fd3236d3c",
- "notes": "一覧の検索で、入力の途中から候補を出すようにした。キーボードで結果が隠れるのを直した。"
+ "versionCode": 34,
+ "versionName": "0.27.0",
+ "apk": "TabiLog_0.27.0.apk",
+ "sha256": "0218ff70c6c859f2f505f5d04ef0f05cdd6a4c9370b30f2d185e6953b276df04",
+ "notes": "Claude に聞いたかどうかと、いつの情報かを表示。「不明」の答えも残し、前に分かった内容は消さない。"
 }
