@@ -1,7 +1,7 @@
 {
- "versionCode": 39,
- "versionName": "0.29.2",
- "apk": "TabiLog_0.29.2.apk",
- "sha256": "62600ce37909995e216d3b056f0b5a6464e792be5b7fee6cdbc4145ad2a45d12",
- "notes": "通った道を赤い線に。地図の色を選べる。GPS の間隔を 1〜30 秒で選べる。"
+ "versionCode": 40,
+ "versionName": "0.30.0",
+ "apk": "TabiLog_0.30.0.apk",
+ "sha256": "1b47191f979496699d0a746f8bfcd70eedbccf316f580f5cb2686aa67300b00a",
+ "notes": "通った道の地図に、目的地までのルートを出せるようにした。"
 }
