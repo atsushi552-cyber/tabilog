@@ -1,7 +1,7 @@
 {
- "versionCode": 35,
- "versionName": "0.28.0",
- "apk": "TabiLog_0.28.0.apk",
- "sha256": "f37d1222fc5f601d67e0e96705edcf5a8402fa2924ef8f6cb9807e96e71a3047",
- "notes": "トップに目的地と「通った道」を出した。声の案内なしで、通った道だけを記録できる。"
+ "versionCode": 36,
+ "versionName": "0.28.1",
+ "apk": "TabiLog_0.28.1.apk",
+ "sha256": "ba476de6b90c656d7b3eef93f13f7cab15efaa997182452a4777e99f94d13c3e",
+ "notes": "通った道の地図に［現在地］ボタンを足した。"
 }
