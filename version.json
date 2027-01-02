@@ -1,7 +1,7 @@
 {
- "versionCode": 43,
- "versionName": "0.33.0",
- "apk": "TabiLog_0.33.0.apk",
- "sha256": "d137f8c8d6141feefb766b913ae9f6ef37132e65a128af34ba3b61dcac0f59af",
- "notes": "通った道の地図で、進む向きを上にできるようにした。"
+ "versionCode": 44,
+ "versionName": "0.34.0",
+ "apk": "TabiLog_0.34.0.apk",
+ "sha256": "2856a4627b4d03cf4ac2e7d75ef3509f3f5270f0e76ce5aff80148a0da48a05f",
+ "notes": "次の曲がり角を図で出すようにした。高速の分岐・出口・入口の図と、寄る車線の目安も出る。"
 }
