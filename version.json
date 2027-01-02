@@ -1,7 +1,7 @@
 {
- "versionCode": 32,
- "versionName": "0.26.1",
- "apk": "TabiLog_0.26.1.apk",
- "sha256": "4e6e680ba563ff6a51816c01178ef9fd5bdf84e4dd7c34e1f6d4957f8de6153a",
- "notes": "一覧の検索で、選んでいるジャンルに無い名前は全ジャンルから探すようにした。選んでいるジャンルを緑で表示。"
+ "versionCode": 33,
+ "versionName": "0.26.2",
+ "apk": "TabiLog_0.26.2.apk",
+ "sha256": "1991198a31d863a9620edf9d47301f9c8938a2bf55d5d5d6d8cb245fd3236d3c",
+ "notes": "一覧の検索で、入力の途中から候補を出すようにした。キーボードで結果が隠れるのを直した。"
 }
