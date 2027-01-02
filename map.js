@@ -31,6 +31,7 @@ function ready() {
   if (cfg.plan.length) plan = line(ll(cfg.plan), '#10385f', 3, 2);
   for (const d of cfg.dots) mark({ lat: d[0], lng: d[1] }, d[2] === 1 ? '#5e35b1' : '#1f7a5c', 5);
   if (cfg.goal) new g.Marker({ map, position: { lat: cfg.goal[0], lng: cfg.goal[1] }, title: cfg.name });
+  if (cfg.jamAt) new g.Marker({ map, position: { lat: cfg.jamAt[0], lng: cfg.jamAt[1] }, clickable: false, zIndex: 50, label: { text: '渋滞はここから', color: '#b3261e', fontWeight: 'bold', fontSize: '14px' }, icon: { path: g.SymbolPath.CIRCLE, scale: 9, fillColor: '#b3261e', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2, labelOrigin: new g.Point(0, -2.4) } });
   map.addListener('dragstart', () => { follow = false; });
 }
 

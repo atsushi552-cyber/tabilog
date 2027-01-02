@@ -1,7 +1,7 @@
 {
- "versionCode": 54,
- "versionName": "0.41.0",
- "apk": "TabiLog_0.41.0.apk",
- "sha256": "0bd336c56a553201495ef48e81e96d59827092d3675f4cae911919b30240b4a9",
- "notes": "Google の地図の画面に、今の渋滞を見込んだ到着時間と、渋滞している所までの距離を出すようにした。"
+ "versionCode": 55,
+ "versionName": "0.42.0",
+ "apk": "TabiLog_0.42.0.apk",
+ "sha256": "04ac41c325f6829707faa35c035644760344cb0d87da377e22610f20f7ad3937",
+ "notes": "曲がり角と、この先の渋滞を声で知らせる。渋滞の場所を地図で見られる。Google マップのナビをすぐ始めるボタン。"
 }
