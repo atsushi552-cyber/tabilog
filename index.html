@@ -11,28 +11,31 @@
 </head>
 <body>
 <header>位置の共有</header>
-<section id="none" hidden><p>招待のリンクか QR コードから開いてください。</p></section>
 <section id="join" hidden>
 <p>お互いの今いる場所を、地図で見られるようにします。</p>
-<p>位置はこのスマホの中で暗号化してから、中継（招待した人の Firebase）に最新の 1 件だけ置きます。<b>共有をオンにすると、招待を持っている人全員に今いる場所が見えます。</b>いつでもオフにできます。</p>
+<p>位置はこのスマホの中で暗号化してから、中継（Firebase）に最新の 1 件だけ置きます。<b>見せる相手は自分で選びます。選んでいない人には見えません。</b>いつでもオフにできます。</p>
 <div id="droid" hidden>
 <p>Android は、アプリを使うと画面を消していても共有できます。</p>
-<p><a id="apk" class="btn">1. アプリを入れる</a></p>
-<p><a id="app" class="btn">2. アプリで開く</a></p>
-<p>アプリを使わず、このページだけで見ることもできます。</p>
+<p><a id="apk" class="btn">1. アプリをダウンロード</a></p>
+<p>2. アプリを開いて［位置の共有だけ］→［合言葉を入れる］</p>
+<p>アプリを使わないときは、下に入れます。</p>
 </div>
+<label>合言葉（12 文字。1 回だけ）<input id="word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="abcd-efgh-jkmn"></label>
 <label>地図に出す名前<input id="name" maxlength="12" autocomplete="off"></label>
 <button id="enter" class="main">入る</button>
-<p class="note">入っただけでは、位置は送りません。</p>
+<p id="bad" role="alert"></p>
+<p class="note">同じ合言葉の人には、まず名前だけが見えます。</p>
 </section>
 <section id="main" hidden>
 <button id="toggle" class="main" aria-pressed="false"></button>
+<button id="whom" hidden></button>
 <p id="state" role="status"></p>
 <div id="names"></div>
 <div id="map"><div id="tiles"></div><div id="pins"></div></div>
 <p class="note">地理院タイル（国土地理院）</p>
 <div class="tools"><button id="all">全員</button><button id="here">現在地</button><button id="out" aria-label="縮小">−</button><button id="in" aria-label="拡大">＋</button><button id="leave">抜ける</button></div>
 </section>
+<dialog id="pick"><h2>誰に見せますか？</h2><div id="who"></div><p id="alone"></p><button id="go" class="main">この人に見せて始める</button><button id="no">やめる</button></dialog>
 <script src="share.js"></script>
 </body>
 </html>

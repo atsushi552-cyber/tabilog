@@ -1,7 +1,7 @@
 {
- "versionCode": 45,
- "versionName": "0.35.0",
- "apk": "TabiLog_0.35.0.apk",
- "sha256": "f4d07e55363e0bf9a7b28d626d896fde6456ca46f0830898d07d02bae0a120c1",
- "notes": "位置の共有を足した。［メニュー］→［位置の共有］。オンの間だけ、招待した人と今いる場所を見せ合える。"
+ "versionCode": 46,
+ "versionName": "0.36.0",
+ "apk": "TabiLog_0.36.0.apk",
+ "sha256": "ddc1755b75b934c9c26ce41c279ef5a038bbe3adc071f044eec0e8074d2f7c13",
+ "notes": "位置の共有を、合言葉を 1 回入れる形にした。見せる相手を選ぶまで始まらず、選んでいない人には見えない。"
 }

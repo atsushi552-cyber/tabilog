@@ -8,13 +8,24 @@ section{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 p{margin:6px 0}
 .note,#state{font-size:13px;color:#55605c;margin:4px 0}
 button,.btn{font:inherit;min-height:48px;border:1px solid #1f7a5c;border-radius:10px;background:#fff;color:#1f7a5c;padding:0 10px}
+#bad{color:#b3261e}
 .btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .main{width:100%;min-height:56px;font-size:18px}
 #enter,.main[aria-pressed=true]{background:#1f7a5c;color:#fff}
 label{display:block;margin:12px 0}
 input{display:block;width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid #8a9693;border-radius:8px}
+#whom{margin-top:6px}
+dialog{width:min(92vw,420px);border:0;border-radius:14px;padding:18px}
+dialog::backdrop{background:#0007}
+dialog h2{font-size:18px;margin:0 0 8px}
+#who label{display:flex;gap:12px;align-items:center;min-height:48px;margin:0;font-size:18px}
+#who input{width:24px;height:24px;margin:0}
+#go{background:#1f7a5c;color:#fff;margin:10px 0}
+#go:disabled{background:#c9d1ce;border-color:#c9d1ce;color:#55605c}
+#no{width:100%}
 #names{max-height:140px;overflow:auto;flex:none}
 #names button{display:block;width:100%;min-height:40px;border:0;text-align:left;padding:4px 0;color:#c2185b}
+#names p{margin:0;min-height:36px;color:#6b7572}
 #names button.old{color:#6b7572}
 #map{position:relative;flex:1;min-height:200px;overflow:hidden;background:#e6ecea;touch-action:none;user-select:none;-webkit-user-select:none}
 #tiles,#pins{position:absolute;inset:0;pointer-events:none}

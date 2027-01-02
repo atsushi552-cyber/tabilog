@@ -1,36 +1,58 @@
 'use strict';
 // 位置の共有（iPhone など、アプリを入れないスマホ用）。アプリの Share.java と同じ決まり。
-// 位置はこのページの中で暗号化してから送る。鍵は招待のリンクの # の後ろにあり、どこにも送られない
+// 位置はこのページの中で暗号化してから送る。部屋の番号と鍵は合言葉から作り、合言葉はどこにも送らない
 (() => {
 const $ = i => document.getElementById(i), LS = localStorage;
 const HOST = /^([a-z0-9-]+(\.[a-z0-9-]+)?\.firebasedatabase\.app|[a-z0-9-]+\.firebaseio\.com)$/;
-const show = i => ['none', 'join', 'main'].forEach(x => { $(x).hidden = x !== i; });
+const show = i => ['join', 'main'].forEach(x => { $(x).hidden = x !== i; });
 const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const to64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const clean = s => { s = String(s).replace(/[\u0000-\u001f\u007f]/g, ' ').trim(); return s ? s.slice(0, 12) : 'スマホ'; };
 const ago = ms => { const m = Math.floor(Math.max(0, ms) / 60000); return m < 1 ? 'たった今' : m < 60 ? m + ' 分前' : Math.floor(m / 60) + ' 時間前'; };
-const random = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b & 31]).join('');
-
-const part = location.hash.slice(1).split('~');
-if (part.length !== 3 || !HOST.test(part[0]) || !/^[a-z0-9]{32}$/.test(part[1]) || !/^[A-Za-z0-9_-]{43}$/.test(part[2])) { show('none'); return; }
-addEventListener('hashchange', () => location.reload());
-const [host, id] = part, base = 'https://' + host + '/s/' + id, slot = 'share.' + id;
-const key = crypto.subtle.importKey('raw', un64(part[2]), 'AES-GCM', false, ['encrypt', 'decrypt']);
+const ABC = 'abcdefghijkmnpqrstuvwxyz23456789', slot = 'share';
+const random = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ABC[b & 31]).join('');
+// 打った合言葉を整える。違っていれば null（最後の 1 文字は、打ち間違いを見つけるためのもの）
+function word(s) {
+  s = s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const v = [...s].map(c => ABC.indexOf(c));
+  return v.length === 12 && !v.includes(-1) && (v.slice(0, 11).reduce((n, x, i) => n + (2 * i + 1) * x, 0) & 31) === v[11] ? s : null;
+}
+async function derive(w) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(w), 'PBKDF2', false, ['deriveBits']);
+  const b = new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('tabilog-share-1'), iterations: 200000}, k, 512));
+  return {id: Array.from(b.slice(0, 32), x => ABC[x & 31]).join(''), key: to64(b.slice(32))};
+}
+let set = JSON.parse(LS.getItem(slot) || 'null'), id, base, key;
+function room() {
+  const host = set.host; id = set.id; base = 'https://' + host + '/s/' + id;
+  key = crypto.subtle.importKey('raw', un64(set.key), 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
 const aad = m => new TextEncoder().encode(id + '/' + m);
-let set = JSON.parse(LS.getItem(slot) || 'null'), people = [], mine = null, at = null, watch = null, sent = 0, tried = 0, last = null, sendErr = '', getErr = '', fitted = false, queue = Promise.resolve(), lock = null;
+let people = [], members = [], mine = null, at = null, watch = null, sent = 0, tried = 0, last = null, sendErr = '', getErr = '', fitted = false, queue = Promise.resolve(), lock = null;
 const save = () => LS.setItem(slot, JSON.stringify(set));
 
-async function seal(o) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const e = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: aad(set.me)}, await key, new TextEncoder().encode(JSON.stringify(o))));
+const text = o => new TextEncoder().encode(JSON.stringify(o));
+async function wrap(k, slot, o) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)), e = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: aad(slot)}, k, text(o)));
   const b = new Uint8Array(12 + e.length); b.set(iv); b.set(e, 12);
   return to64(b);
 }
-async function open(m, s) {
-  const b = un64(s), d = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12), additionalData: aad(m)}, await key, b.slice(12));
-  const o = JSON.parse(new TextDecoder().decode(d));
-  if (!(Math.abs(o.a) <= 90 && Math.abs(o.o) <= 180 && o.t > 0)) throw new Error('場所');
-  return {m, n: clean(o.n), a: o.a, o: o.o, t: o.t};
+async function unwrap(k, slot, s) {
+  const b = un64(s);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12), additionalData: aad(slot)}, k, b.slice(12))));
+}
+// 自分の鍵の組。秘密のほうはこのスマホから出さない
+const EC = {name: 'ECDH', namedCurve: 'P-256'};
+async function pairKeys() {
+  const k = await crypto.subtle.generateKey(EC, true, ['deriveBits']);
+  return {priv: to64(new Uint8Array(await crypto.subtle.exportKey('pkcs8', k.privateKey))), pub: to64(new Uint8Array(await crypto.subtle.exportKey('raw', k.publicKey)))};
+}
+// 自分と相手の 2 人だけが作れる鍵
+async function pair(pub) {
+  const mineKey = await crypto.subtle.importKey('pkcs8', un64(set.priv), EC, false, ['deriveBits']), other = await crypto.subtle.importKey('raw', un64(pub), EC, false, []);
+  const x = new Uint8Array(await crypto.subtle.deriveBits({name: 'ECDH', public: other}, mineKey, 256)), b = new Uint8Array(64);
+  b.set(un64(set.key)); b.set(x, 32);
+  return crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', b), 'AES-GCM', false, ['encrypt', 'decrypt']);
 }
 async function call(method, url, body) {
   const r = await fetch(url, {method, body, cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined});
@@ -41,32 +63,58 @@ const why = e => e.name === 'TypeError' || e.name === 'TimeoutError' ? '電波�
 const dist = (a, b) => Math.hypot((a.a - b.a) * 111320, (a.o - b.o) * 111320 * Math.cos(a.a * Math.PI / 180));
 
 // ---- オン・オフ ----
+// 見せる相手を選ぶ。1 人も選ばなければ始まらない
+function choose() {
+  const l = members.filter(m => m.id !== set.me), was = new Map(set.to.map(x => [x.id, x.pub]));
+  $('alone').textContent = l.length ? '' : '見せる相手がまだいないので、共有は始まりません。相手のスマホで同じ合言葉を入れてもらうと、ここで選べるようになります。';
+  const c = l.map(m => { const e = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.checked = was.get(m.id) === m.pub; e.append(i, m.n); return [e, i, m]; });
+  const able = () => { $('go').disabled = !c.some(x => x[1].checked); };
+  c.forEach(x => { x[1].onchange = able; });
+  $('who').replaceChildren(...c.map(x => x[0])); able();
+  $('go').hidden = !l.length; $('go').textContent = set.on ? 'この人に見せる' : 'この人に見せて始める'; $('no').textContent = l.length ? 'やめる' : '閉じる';
+  $('go').onclick = () => {
+    const q = c.filter(x => x[1].checked).map(x => ({id: x[2].id, n: x[2].n, pub: x[2].pub}));
+    if (!q.length) return;
+    $('pick').close();
+    set.clear = [...new Set([...set.clear, ...set.to.filter(x => !q.some(y => y.id === x.id)).map(x => base + '/' + set.me + x.id + '.json')])];
+    set.to = q; last = null; tried = 0; begin(); tidy(); push();
+  };
+  $('pick').showModal();
+}
 function begin() {
+  if (!set.to.length) return;
   if (!navigator.geolocation) { sendErr = 'このブラウザーでは位置が取れません'; paint(); return; }
-  set.on = true; set.clear = false; save();
+  set.on = true; save();
   if (watch === null) watch = navigator.geolocation.watchPosition(p => { mine = {a: p.coords.latitude, o: p.coords.longitude}; at = Date.now(); if (sendErr.startsWith('位置')) sendErr = ''; push(); paint(); },
     e => { if (e.code === 1) { end(); sendErr = '位置情報の許可がありません。iPhone は［設定］→［プライバシーとセキュリティ］→［位置情報サービス］→［Safari］で許可してください'; } else sendErr = '位置が取れません'; paint(); }, {enableHighAccuracy: true, maximumAge: 10000, timeout: 30000});
   awake(); paint();
 }
 function end() {
+  set.on = false; set.clear = [...new Set([...set.clear, ...set.to.map(x => base + '/' + set.me + x.id + '.json')])]; save();
   if (watch !== null) navigator.geolocation.clearWatch(watch);
-  watch = null; set.on = false; set.clear = true; save(); last = null; sent = 0; tried = 0; sendErr = '';
+  watch = null; last = null; sent = 0; tried = 0; sendErr = '';
   if (lock) { lock.release().catch(() => {}); lock = null; }
-  wipe(); paint();
+  tidy(); paint();
 }
-// 送る・消すは 1 つずつ順番に（消したあとに、前の位置が届かないように）
-function wipe() {
-  if (!set.clear) return;
-  queue = queue.then(async () => { if (!set || !set.clear || set.on) return; try { await call('DELETE', base + '/' + set.me + '.json'); if (!set.on) { set.clear = false; save(); } } catch (e) { /* 次にやり直す */ } paint(); });
-  return queue;
+// 名前を置く・残っているものを消す。送るのとは 1 つずつ順番に（消したあとに、前の位置が届かないように）
+function tidy() {
+  if (!set.say && !set.clear.length) return queue;
+  return queue = queue.then(async () => {
+    if (!set) return;
+    for (const u of [...set.clear]) try {
+      if (!(set.on && set.to.some(x => u === base + '/' + set.me + x.id + '.json'))) await call('DELETE', u);
+      set.clear = set.clear.filter(x => x !== u); save();
+    } catch (e) { /* 次にやり直す */ }
+    if (set.say) try { await call('PUT', base + '/' + set.me + '.json', JSON.stringify(await wrap(await key, set.me, {n: set.name, k: set.pub}))); set.say = false; save(); } catch (e) { /* 次にやり直す */ }
+    paint();
+  });
 }
 function push() {
-  const t = Date.now(), moved = last ? dist(last, mine) : 1e9;
+  const t = Date.now(), moved = last && mine ? dist(last, mine) : 1e9;
   if (!set.on || !mine || t - tried < 20000 || (moved < 50 && t - sent < 300000)) return;
   tried = t; const p = mine, when = sendErr.startsWith('位置') ? at : t;
   queue = queue.then(async () => {
-    if (!set.on) return;
-    try { await call('PUT', base + '/' + set.me + '.json', JSON.stringify(await seal({n: set.name, a: +p.a.toFixed(6), o: +p.o.toFixed(6), t: when}))); last = p; sent = t; sendErr = ''; } catch (e) { sendErr = '送れませんでした：' + why(e); }
+    try { for (const x of [...set.to]) if (set.on) await call('PUT', base + '/' + set.me + x.id + '.json', JSON.stringify(await wrap(await pair(x.pub), set.me + x.id, {n: set.name, a: +p.a.toFixed(6), o: +p.o.toFixed(6), t: when}))); if (!set.on) return; last = p; sent = t; sendErr = ''; } catch (e) { sendErr = '送れませんでした：' + why(e); }
     paint();
   });
 }
@@ -78,12 +126,19 @@ async function poll() {
   if (!set || document.hidden || asking) return;
   asking = true;
   try {
-    const all = await call('GET', base + '.json') || {}, l = [];
-    for (const m of Object.keys(all).sort()) if (m !== set.me) try { const p = await open(m, all[m]); if (Date.now() - p.t < 86400000) l.push(p); } catch (e) { /* 鍵が違う・壊れている */ }
-    people = l; getErr = '';
+    const all = await call('GET', base + '.json') || {}, l = [], q = [];
+    for (const m of Object.keys(all).filter(x => x.length === 8).sort()) try {
+      const c = await unwrap(await key, m, all[m]), n = clean(c.n); q.push({id: m, n, pub: String(c.k)});
+      if (m === set.me || !all[m + set.me]) continue;
+      const o = await unwrap(await pair(c.k), m + set.me, all[m + set.me]);
+      if (Math.abs(o.a) <= 90 && Math.abs(o.o) <= 180 && Date.now() - o.t < 86400000) l.push({m, n, a: o.a, o: o.o, t: o.t});
+    } catch (e) { /* 鍵が違う・壊れている */ }
+    if (!q.some(x => x.id === set.me)) { set.say = true; save(); }   // 中継から消えていたら置き直す
+    people = l; members = q; getErr = '';
   } catch (e) { getErr = why(e); }
   asking = false;
-  if (!set.on) wipe(); else if (mine) push();
+  if (!set) return;
+  tidy(); if (set.on && mine) push();
   paint();
 }
 
@@ -133,30 +188,46 @@ function paint() {
   if (!set) return;
   const b = $('toggle'), t = Date.now();
   b.textContent = set.on ? '共有オン（押すとオフ）' : '共有オフ（押すとオン）'; b.setAttribute('aria-pressed', set.on);
-  $('state').textContent = (set.on ? (sendErr || (sent ? '最後に送ったのは ' + ago(t - sent) : '位置を調べています…')) + '。このページを開いている間だけ送ります' : sendErr || (set.clear ? '送っていません。前の位置は、つながりしだい消します' : 'あなたの位置は送っていません')) + (getErr ? '／相手の位置を受け取れませんでした：' + getErr : '');
+  $('whom').hidden = !set.on; $('whom').textContent = '見せている相手：' + set.to.map(x => x.n).join('、') + '（変える）';
+  $('state').textContent = (set.on ? (sendErr || (sent ? '最後に送ったのは ' + ago(t - sent) : '位置を調べています…')) + '。このページを開いている間だけ送ります' : sendErr || (set.clear.length ? '送っていません。前の位置は、つながりしだい消します' : 'あなたの位置は送っていません')) + (getErr ? '／相手の位置を受け取れませんでした：' + getErr : '');
   const l = people.map(p => { const e = document.createElement('button'), d = mine ? dist(mine, p) : 0; e.textContent = '● ' + p.n + '　' + ago(t - p.t) + (mine ? '　直線 ' + (d < 1000 ? Math.round(d / 10) * 10 + 'm' : Math.round(d / 1000) + 'km') : ''); if (t - p.t > 900000) e.className = 'old'; e.onclick = () => go(p.a, p.o, 15); return e; });
-  if (!l.length) { const e = document.createElement('p'); e.className = 'note'; e.textContent = 'まだ相手の位置はありません（相手が共有をオンにすると出ます）'; l.push(e); }
+  for (const m of members) if (m.id !== set.me && !people.some(p => p.m === m.id)) { const e = document.createElement('p'); e.textContent = '○ ' + m.n + '　位置は見えていません'; l.push(e); }
+  if (!l.length) { const e = document.createElement('p'); e.className = 'note'; e.textContent = 'まだ相手がいません（相手が同じ合言葉を入れると、ここに名前が出ます）'; l.push(e); }
   const s = $('names').scrollTop; $('names').replaceChildren(...l); $('names').scrollTop = s;
   if (!fitted && people.length) fitted = fit(); else draw();
 }
-function enter() { show('main'); paint(); poll(); if (set.on) begin(); }
+function enter() { show('main'); paint(); tidy().then(poll); if (set.on) begin(); }
 
-$('toggle').onclick = () => set.on ? end() : begin();
+$('toggle').onclick = () => set.on ? end() : choose();
+$('whom').onclick = choose;
+$('no').onclick = () => $('pick').close();
 $('all').onclick = () => fit();
 $('here').onclick = () => { if (mine) { go(mine.a, mine.o, 15); return; } navigator.geolocation.getCurrentPosition(p => { mine = {a: p.coords.latitude, o: p.coords.longitude}; at = Date.now(); go(mine.a, mine.o, 15); paint(); }, () => { sendErr = '現在地が取れませんでした'; paint(); }, {enableHighAccuracy: true, timeout: 15000}); };
 $('in').onclick = () => zoomAt(1, box.clientWidth / 2, box.clientHeight / 2);
 $('out').onclick = () => zoomAt(-1, box.clientWidth / 2, box.clientHeight / 2);
-$('leave').onclick = async () => { if (!confirm('共有をオフにして、この共有から抜けますか？')) return; end(); await queue; if (set.clear && !confirm('電波がなく、置いてある位置をまだ消せていません。それでも抜けますか？')) return; LS.removeItem(slot); set = null; history.replaceState(null, '', location.pathname); show('none'); };
-$('enter').onclick = () => { set = {me: random(12), name: clean($('name').value), on: false, clear: false}; save(); enter(); };
+$('leave').onclick = async () => { if (!confirm('共有をオフにして、この共有から抜けますか？')) return; end(); set.say = false; set.clear = [...set.clear, base + '/' + set.me + '.json']; save(); await tidy(); if (set.clear.length && !confirm('電波がなく、置いてある名前や位置をまだ消せていません。それでも抜けますか？')) return; LS.removeItem(slot); set = null; people = []; members = []; mine = null; fitted = false; first(); };
+let entering = false;
+$('enter').onclick = async () => {
+  const w = word($('word').value), bad = t => { $('bad').textContent = t; };
+  if (!w) { bad('合言葉が違います。12 文字をもう一度確かめてください。'); return; }
+  if (entering) return;
+  entering = true; bad('準備しています…');
+  try {
+    const r = await fetch('share.json', {cache: 'no-store'}), h = r.ok ? (await r.json()).host : '';
+    if (!HOST.test(h)) bad('中継の準備がまだできていません。');
+    else { set = {...await derive(w), host: h, ...await pairKeys(), me: random(8), name: clean($('name').value), on: false, say: true, to: [], clear: []}; save(); $('word').value = ''; bad(''); room(); enter(); }
+  } catch (e) { bad('準備できませんでした。電波の届く所でやり直してください。'); }
+  entering = false;
+};
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { awake(); poll(); } });
 setInterval(poll, 10000);
 
-if (set) enter();
-else {
+if (set) { room(); enter(); }
+else first();
+function first() {
   show('join');
-  if (/Android/.test(navigator.userAgent)) {
-    $('droid').hidden = false; $('app').href = 'tabilog://join#' + part.join('~');
-    fetch('version.json', {cache: 'no-store'}).then(r => r.json()).then(j => { if (/^TabiLog_[0-9.]+\.apk$/.test(j.apk)) $('apk').href = j.apk; }).catch(() => {});
-  }
+  if (!/Android/.test(navigator.userAgent)) return;
+  $('droid').hidden = false;
+  fetch('version.json', {cache: 'no-store'}).then(r => r.json()).then(j => { if (/^TabiLog_[0-9.]+\.apk$/.test(j.apk)) $('apk').href = j.apk; }).catch(() => {});
 }
 })();
