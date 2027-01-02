@@ -1,7 +1,7 @@
 {
- "versionCode": 36,
- "versionName": "0.28.1",
- "apk": "TabiLog_0.28.1.apk",
- "sha256": "ba476de6b90c656d7b3eef93f13f7cab15efaa997182452a4777e99f94d13c3e",
- "notes": "通った道の地図に［現在地］ボタンを足した。"
+ "versionCode": 37,
+ "versionName": "0.29.0",
+ "apk": "TabiLog_0.29.0.apk",
+ "sha256": "6777e1f611304a795a7efeeb76908c980075dd0b39740385d5ddf88e5d296e71",
+ "notes": "通った道の記録中、地図が今いる所に付いてくるようにした。"
 }
