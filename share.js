@@ -184,15 +184,31 @@ box.addEventListener('wheel', e => { e.preventDefault(); const r = box.getBoundi
 addEventListener('resize', draw);
 
 // ---- 表示 ----
+let full = false;
+// その人と共有できているか（アプリの Share.tie と同じ）
+function tie(give, got, old) {
+  if (got && old) return [give ? '→' : '△', (give ? '見せています／' : '') + '相手の位置が 15 分以上届いていません'];
+  if (got) return give ? ['⇄', 'お互いに見えています'] : ['←', '相手が見えます（自分は見せていません）'];
+  return give ? ['→', '見せています（相手の位置は見えません）'] : ['×', '共有していません'];
+}
+function row(tag, mark, name, more, k) {
+  const e = document.createElement(tag);
+  e.textContent = full ? k[0] + ' ' + name + more : mark + ' ' + name + more;
+  if (!full) { const s = document.createElement('small'); s.textContent = k[0] + ' ' + k[1]; e.append(s); }
+  return e;
+}
+function widen(on) { full = on; document.body.classList.toggle('full', on); $('wide').textContent = on ? '戻す' : '全画面'; $('wide').setAttribute('aria-pressed', on); paint(); }
 function paint() {
   if (!set) return;
   const b = $('toggle'), t = Date.now();
   b.textContent = set.on ? '共有オン（押すとオフ）' : '共有オフ（押すとオン）'; b.setAttribute('aria-pressed', set.on);
   $('whom').hidden = !set.on; $('whom').textContent = '見せている相手：' + set.to.map(x => x.n).join('、') + '（変える）';
   $('state').textContent = (set.on ? (sendErr || (sent ? '最後に送ったのは ' + ago(t - sent) : '位置を調べています…')) + '。このページを開いている間だけ送ります' : sendErr || (set.clear.length ? '送っていません。前の位置は、つながりしだい消します' : 'あなたの位置は送っていません')) + (getErr ? '／相手の位置を受け取れませんでした：' + getErr : '');
-  const l = people.map(p => { const e = document.createElement('button'), d = mine ? dist(mine, p) : 0; e.textContent = '● ' + p.n + '　' + ago(t - p.t) + (mine ? '　直線 ' + (d < 1000 ? Math.round(d / 10) * 10 + 'm' : Math.round(d / 1000) + 'km') : ''); if (t - p.t > 900000) e.className = 'old'; e.onclick = () => go(p.a, p.o, 15); return e; });
-  for (const m of members) if (m.id !== set.me && !people.some(p => p.m === m.id)) { const e = document.createElement('p'); e.textContent = '○ ' + m.n + '　位置は見えていません'; l.push(e); }
+  const give = i => set.on && sent > 0 && !sendErr && set.to.some(x => x.id === i);
+  const l = people.map(p => { const d = mine ? dist(mine, p) : 0, e = row('button', '●', p.n, '　' + ago(t - p.t) + (mine ? '　' + (full ? '' : '直線 ') + (d < 1000 ? Math.round(d / 10) * 10 + 'm' : Math.round(d / 1000) + 'km') : ''), tie(give(p.m), true, t - p.t > 900000)); if (t - p.t > 900000) e.className = 'old'; e.onclick = () => go(p.a, p.o, 15); return e; });
+  for (const m of members) if (m.id !== set.me && !people.some(p => p.m === m.id)) l.push(row('p', '○', m.n, '', tie(give(m.id), false, false)));
   if (!l.length) { const e = document.createElement('p'); e.className = 'note'; e.textContent = 'まだ相手がいません（相手が同じ合言葉を入れると、ここに名前が出ます）'; l.push(e); }
+  if (full) { const e = document.createElement('p'); e.className = set.on && !sendErr ? 'is' : 'is off'; e.textContent = !set.on ? '共有オフ（自分は見せていません）' : sendErr ? '共有オン：送れていません' : sent ? '共有オン' : '共有オン：位置を調べています'; l.unshift(e); }
   const s = $('names').scrollTop; $('names').replaceChildren(...l); $('names').scrollTop = s;
   if (!fitted && people.length) fitted = fit(); else draw();
 }
@@ -205,6 +221,7 @@ $('all').onclick = () => fit();
 $('here').onclick = () => { if (mine) { go(mine.a, mine.o, 15); return; } navigator.geolocation.getCurrentPosition(p => { mine = {a: p.coords.latitude, o: p.coords.longitude}; at = Date.now(); go(mine.a, mine.o, 15); paint(); }, () => { sendErr = '現在地が取れませんでした'; paint(); }, {enableHighAccuracy: true, timeout: 15000}); };
 $('in').onclick = () => zoomAt(1, box.clientWidth / 2, box.clientHeight / 2);
 $('out').onclick = () => zoomAt(-1, box.clientWidth / 2, box.clientHeight / 2);
+$('wide').onclick = () => widen(!full);
 $('leave').onclick = async () => { if (!confirm('共有をオフにして、この共有から抜けますか？')) return; end(); set.say = false; set.clear = [...set.clear, base + '/' + set.me + '.json']; save(); await tidy(); if (set.clear.length && !confirm('電波がなく、置いてある名前や位置をまだ消せていません。それでも抜けますか？')) return; LS.removeItem(slot); set = null; people = []; members = []; mine = null; fitted = false; first(); };
 let entering = false;
 $('enter').onclick = async () => {

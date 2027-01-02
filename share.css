@@ -23,10 +23,12 @@ dialog h2{font-size:18px;margin:0 0 8px}
 #go{background:#1f7a5c;color:#fff;margin:10px 0}
 #go:disabled{background:#c9d1ce;border-color:#c9d1ce;color:#55605c}
 #no{width:100%}
-#names{max-height:140px;overflow:auto;flex:none}
+#names{max-height:160px;overflow:auto;flex:none}
 #names button{display:block;width:100%;min-height:40px;border:0;text-align:left;padding:4px 0;color:#c2185b}
-#names p{margin:0;min-height:36px;color:#6b7572}
+#names p{margin:0;padding:4px 0;color:#55605c}
+#names small{display:block;padding-left:20px;font-size:14px}
 #names button.old{color:#6b7572}
+#stage{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
 #map{position:relative;flex:1;min-height:200px;overflow:hidden;background:#e6ecea;touch-action:none;user-select:none;-webkit-user-select:none}
 #tiles,#pins{position:absolute;inset:0;pointer-events:none}
 #tiles img{position:absolute;max-width:none}
@@ -35,6 +37,15 @@ dialog h2{font-size:18px;margin:0 0 8px}
 .pin.old i{background:#6b7572}
 .pin.me i{background:#145fc8}
 .pin span{position:absolute;bottom:13px;left:0;transform:translateX(-50%);white-space:nowrap;background:#fffffff0;border-radius:6px;padding:0 6px;font-size:14px;font-weight:bold;box-shadow:0 0 2px #0006}
+#wide[aria-pressed=true]{background:#1f7a5c;color:#fff}
+.full header,.full #toggle,.full #whom,.full #state,.full #leave{display:none!important}
+.full #main{padding:0 0 calc(6px + env(safe-area-inset-bottom))}
+.full .note{margin:0 8px}
+.full #names{position:absolute;z-index:2;top:calc(8px + env(safe-area-inset-top));left:8px;max-width:calc(100% - 16px);max-height:40%;padding:4px 10px;background:#ffffffe6;border-radius:8px;box-shadow:0 0 3px #0006}
+.full #names button,.full #names p{min-height:0;padding:5px 0;font-size:15px}
+.full #names .is{color:#1f7a5c;font-size:13px}
+.full #names .is.off{color:#b3261e}
+.full .tools{padding:0 8px}
 .tools{display:flex;gap:6px}
 .tools button{flex:2;padding:0}
 #in,#out{flex:1}

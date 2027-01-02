@@ -1,7 +1,7 @@
 {
- "versionCode": 47,
- "versionName": "0.36.1",
- "apk": "TabiLog_0.36.1.apk",
- "sha256": "b48e768faeeaad869d312a8c052c8bcba8fbfa689c86436a5d8a1ef8c4451470",
- "notes": "最初の画面に［位置の共有］のボタンを出した。目的地を決めなくても使える。"
+ "versionCode": 48,
+ "versionName": "0.37.0",
+ "apk": "TabiLog_0.37.0.apk",
+ "sha256": "889329015377b4d540748f9efd9383b63841366cd0a647ff4cad933a2d71fb2c",
+ "notes": "位置の共有の地図を全画面にできる。誰とお互いに見えているかを、人ごとに出す。"
 }
