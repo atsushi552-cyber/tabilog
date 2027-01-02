@@ -1,7 +1,7 @@
 {
- "versionCode": 65,
- "versionName": "0.52.0",
- "apk": "TabiLog_0.52.0.apk",
- "sha256": "e7142369848edd6f40718d284cc0d4a9eae76ffe691e08de0764e906925249a4",
- "notes": "記録から、その日に通った道を地図で見られる。"
+ "versionCode": 66,
+ "versionName": "0.53.0",
+ "apk": "TabiLog_0.53.0.apk",
+ "sha256": "ddbf42030d0eab23133dfbcd6b2a54983e436c5f24d5cae91d69596001394eb6",
+ "notes": "ルート案内開始のボタン。有料優先・一般道優先などの道の選び方。この先の車線の案内。"
 }
