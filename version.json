@@ -1,7 +1,7 @@
 {
- "versionCode": 58,
- "versionName": "0.45.0",
- "apk": "TabiLog_0.45.0.apk",
- "sha256": "4da16435310d0ddbd33b088fc5fd016af552ec6110ce6f3d89c288d65951bcda",
- "notes": "記録を始めたときや目的地を変えたときに、前に通った道を地図から消して、新しい道だけを出す。前の道は履歴に残る。"
+ "versionCode": 59,
+ "versionName": "0.46.0",
+ "apk": "TabiLog_0.46.0.apk",
+ "sha256": "e4cd0697ff7ca61bd5d59253d6c3dc4378803c93e7eb7ee472acbcf17a17696f",
+ "notes": "目的地の画面で、近くの店も名前で探せる。場所の名前を付けると、その周りで探す。"
 }
