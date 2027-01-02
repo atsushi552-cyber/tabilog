@@ -1,7 +1,7 @@
 {
- "versionCode": 31,
- "versionName": "0.26.0",
- "apk": "TabiLog_0.26.0.apk",
- "sha256": "09cb3e75af956087be24bbd8888a67e85d834c5fcc3dc9aa1541d42c948a1b35",
- "notes": "温泉の一覧を、温泉地の名前ではなく施設の名前で表示。温泉地のページに中の施設の料金・営業時間を並べます。温泉地を Claude に聞くと、日帰りできる旅館・ホテルが施設ごとに一覧へ足されます"
+ "versionCode": 32,
+ "versionName": "0.26.1",
+ "apk": "TabiLog_0.26.1.apk",
+ "sha256": "4e6e680ba563ff6a51816c01178ef9fd5bdf84e4dd7c34e1f6d4957f8de6153a",
+ "notes": "一覧の検索で、選んでいるジャンルに無い名前は全ジャンルから探すようにした。選んでいるジャンルを緑で表示。"
 }
