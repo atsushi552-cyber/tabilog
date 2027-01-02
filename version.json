@@ -1,7 +1,7 @@
 {
- "versionCode": 40,
- "versionName": "0.30.0",
- "apk": "TabiLog_0.30.0.apk",
- "sha256": "1b47191f979496699d0a746f8bfcd70eedbccf316f580f5cb2686aa67300b00a",
- "notes": "通った道の地図に、目的地までのルートを出せるようにした。"
+ "versionCode": 41,
+ "versionName": "0.31.0",
+ "apk": "TabiLog_0.31.0.apk",
+ "sha256": "b3b8c1d9d479b276b61cd9edd0f9d2be9f821b290d630f5e8786688c53360bae",
+ "notes": "次の曲がり角・渋滞や規制を見る［情報］・固定オービスの印を足した。"
 }
