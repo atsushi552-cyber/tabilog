@@ -1,7 +1,7 @@
 {
- "versionCode": 64,
- "versionName": "0.51.0",
- "apk": "TabiLog_0.51.0.apk",
- "sha256": "b3750c8163510d40e466a0125c3c4e67631d3f272e9a40b7783e2359241c0769",
- "notes": "記録の画面から、その場所の詳細（由来・写真・履歴など）を開ける。"
+ "versionCode": 65,
+ "versionName": "0.52.0",
+ "apk": "TabiLog_0.52.0.apk",
+ "sha256": "e7142369848edd6f40718d284cc0d4a9eae76ffe691e08de0764e906925249a4",
+ "notes": "記録から、その日に通った道を地図で見られる。"
 }
