@@ -1,7 +1,7 @@
 {
- "versionCode": 41,
- "versionName": "0.31.0",
- "apk": "TabiLog_0.31.0.apk",
- "sha256": "b3b8c1d9d479b276b61cd9edd0f9d2be9f821b290d630f5e8786688c53360bae",
- "notes": "次の曲がり角・渋滞や規制を見る［情報］・固定オービスの印を足した。"
+ "versionCode": 42,
+ "versionName": "0.32.0",
+ "apk": "TabiLog_0.32.0.apk",
+ "sha256": "66f8ba24dbfa7d72f6d15c6a850fa9c91d3af1966186970c61c6b5ea7d6dcc8c",
+ "notes": "お店・施設を探すに、車のディーラー（メーカー別）を足した。"
 }
