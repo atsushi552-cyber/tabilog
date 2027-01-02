@@ -1,7 +1,7 @@
 {
- "versionCode": 55,
- "versionName": "0.42.0",
- "apk": "TabiLog_0.42.0.apk",
- "sha256": "04ac41c325f6829707faa35c035644760344cb0d87da377e22610f20f7ad3937",
- "notes": "曲がり角と、この先の渋滞を声で知らせる。渋滞の場所を地図で見られる。Google マップのナビをすぐ始めるボタン。"
+ "versionCode": 56,
+ "versionName": "0.43.0",
+ "apk": "TabiLog_0.43.0.apk",
+ "sha256": "e9448bb468cca8ec5c0318b6d7e49c523fa3fb54098cc012b64ddd468452d940",
+ "notes": "よく行く場所を入れておける住所録。目的地や経由地にすぐ使える。"
 }
