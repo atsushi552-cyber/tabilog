@@ -1,7 +1,7 @@
 {
- "versionCode": 42,
- "versionName": "0.32.0",
- "apk": "TabiLog_0.32.0.apk",
- "sha256": "66f8ba24dbfa7d72f6d15c6a850fa9c91d3af1966186970c61c6b5ea7d6dcc8c",
- "notes": "お店・施設を探すに、車のディーラー（メーカー別）を足した。"
+ "versionCode": 43,
+ "versionName": "0.33.0",
+ "apk": "TabiLog_0.33.0.apk",
+ "sha256": "d137f8c8d6141feefb766b913ae9f6ef37132e65a128af34ba3b61dcac0f59af",
+ "notes": "通った道の地図で、進む向きを上にできるようにした。"
 }
